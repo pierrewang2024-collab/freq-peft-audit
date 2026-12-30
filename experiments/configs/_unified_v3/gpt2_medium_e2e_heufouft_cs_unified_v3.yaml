@@ -1,0 +1,29 @@
+_inherit: ../_base.yaml
+run_id_template: "U3_gpt2_medium_e2e_heufouft_cs_seed{seed}"
+model:
+  name: local_models/gpt2-medium
+  family: gpt2
+task:
+  name: e2e
+  kind: nlg
+  dataset: e2e_nlg
+  max_length: 128
+method: heufouft_cs
+training:
+  lr: 0.01
+  epochs: 5
+  weight_decay: 0.01
+  label_smoothing: 0.1
+  max_grad_norm: 1.0
+  warmup_steps: 100
+  target_modules: [c_attn]
+method_hyperparams:
+  n_frequency: 1000
+  scaling: 150.0
+  init_weights: true
+  random_loc_seed: 0
+  target_modules: [c_attn]
+  search_kind: cs
+  use_fisher_prior: true
+  fisher_n_batches: 8
+  use_real_search: false

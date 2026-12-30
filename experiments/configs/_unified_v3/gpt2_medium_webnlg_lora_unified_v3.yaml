@@ -1,0 +1,26 @@
+_inherit: ../_base.yaml
+run_id_template: "U3_gpt2_medium_webnlg_lora_seed{seed}"
+model:
+  name: local_models/gpt2-medium
+  family: gpt2
+task:
+  name: webnlg
+  kind: nlg
+  dataset: web_nlg
+  max_length: 192
+method: lora
+training:
+  lr: 0.0002
+  epochs: 5
+  weight_decay: 0.01
+  label_smoothing: 0.1
+  max_grad_norm: 1.0
+  warmup_steps: 100
+  target_modules: [c_attn]
+method_hyperparams:
+  r: 8
+  lora_alpha: 16
+  lora_dropout: 0.1
+  bias: none
+  target_modules: [c_attn]
+  task_type: causal_lm

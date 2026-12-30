@@ -1,0 +1,52 @@
+# ============================================================================
+# Llama-3-8B x WebNLG frequency-domain audit matrix: DoRA r=1
+#
+# Budget accounting (relation to the 426K matrix):
+# DoRA = the low-rank part of LoRA + a decomposition vector m per output dimension (intrinsic to the method; cannot be removed):
+# r=1 on q_proj+v_proj over all 32 layers:
+# LoRA part (4096+4096 + 4096+1024)×32 = 425,984
+# decomposition m (4096+1024)×32       = 163,840
+# total 589,824 (38.4% more than 426K)
+# This is the natural minimal DoRA configuration "on the same module pair as LoRA (q+v)", consistent with the design
+# of the matrix (LoRA also uses its natural minimal configuration). The paper reports the actual parameter count and notes
+# the intrinsic +38% overhead of DoRA:
+# - if DoRA leads, the extra parameters must be discussed
+# - if DoRA trails, that is strong evidence for the frequency-domain-vs-strong-PEFT-baseline narrative
+#
+# lr grid {5e-5, 1e-4, 3e-4}, identical to the LoRA grid (directly comparable);
+# the historical DoRA lr (2e-4 for GPT-2/NLU) also lies in this range.
+# ============================================================================
+_inherit: ../_base.yaml
+run_id_template: "LLAMA3_DORA_R1_426K_webnlg_seed{seed}"
+model:
+  name: local_models/meta-llama__Meta-Llama-3-8B
+  family: llama3
+task:
+  name: webnlg
+  kind: nlg
+  dataset: web_nlg
+  max_length: 192
+method: dora
+npu_disable_amp: true
+bf16: false
+fp16: false
+batch_size: 16
+grad_accum_steps: 4
+dataloader_num_workers: 4
+gradient_checkpointing: true
+num_beams: 1
+eval_batch_size: 8
+training:
+  lr: 0.0001
+  epochs: 10
+  weight_decay: 0.01
+  label_smoothing: 0.1
+  max_grad_norm: 1.0
+  warmup_steps: 25
+  target_modules: [q_proj, v_proj]
+method_hyperparams:
+  r: 1
+  lora_alpha: 2
+  lora_dropout: 0.0
+  bias: none
+  target_modules: [q_proj, v_proj]

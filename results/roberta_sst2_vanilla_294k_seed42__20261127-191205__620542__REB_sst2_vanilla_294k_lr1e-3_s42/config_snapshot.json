@@ -1,0 +1,126 @@
+{
+  "seed": 42,
+  "batch_size": 8,
+  "grad_accum_steps": 1,
+  "warmup_steps": 100,
+  "max_steps": null,
+  "eval_every": 500,
+  "save_strategy": "no",
+  "save_total_limit": 1,
+  "fp16": false,
+  "bf16": false,
+  "eval_metrics": [
+    "bleu",
+    "nist",
+    "meteor",
+    "rouge_l",
+    "cider"
+  ],
+  "num_beams": 5,
+  "length_penalty": 1.0,
+  "no_repeat_ngram_size": 2,
+  "max_new_tokens": 48,
+  "eval_batch_size": 4,
+  "hyperparams": {
+    "lora": {
+      "r": 8,
+      "lora_alpha": 16,
+      "lora_dropout": 0.0,
+      "bias": "none"
+    },
+    "dora": {
+      "r": 8,
+      "lora_alpha": 16,
+      "lora_dropout": 0.0,
+      "bias": "none"
+    },
+    "vera": {
+      "r": 256,
+      "vera_dropout": 0.0,
+      "d_initial": 0.1,
+      "save_projection": true,
+      "bias": "none"
+    },
+    "adalora": {
+      "init_r": 12,
+      "target_r": 8,
+      "beta1": 0.85,
+      "beta2": 0.85,
+      "tinit": 200,
+      "tfinal": 1000,
+      "deltaT": 10,
+      "lora_alpha": 32,
+      "lora_dropout": 0.0,
+      "bias": "none"
+    },
+    "vanilla_fourierft": {
+      "n_frequency": 1000,
+      "scaling": 150.0,
+      "random_loc_seed": 0
+    },
+    "loca": {
+      "rank": 8,
+      "freq_budget": 1000
+    },
+    "foura": {
+      "r": 8,
+      "n_frequency": 1000
+    },
+    "random_uniform": {
+      "n_frequency": 1000,
+      "scaling": 150.0,
+      "random_loc_seed": 999
+    },
+    "gaussian_bandpass": {
+      "n_frequency": 1000,
+      "scaling": 150.0,
+      "sigma_ratio": 0.15,
+      "band_radius_ratio": 0.3
+    },
+    "full_ft": {}
+  },
+  "run_id_template": "roberta_sst2_vanilla_294k_seed{seed}",
+  "model": {
+    "name": "/path/to/freq-peft-audit/local_models/roberta-base",
+    "family": "roberta"
+  },
+  "task": {
+    "name": "sst2",
+    "kind": "nlu",
+    "dataset": "glue/sst2",
+    "max_length": 128,
+    "num_labels": 2
+  },
+  "method": "vanilla_fourierft",
+  "training": {
+    "lr": 0.001,
+    "epochs": 10,
+    "target_modules": [
+      "query",
+      "value"
+    ],
+    "max_steps": 1000
+  },
+  "method_hyperparams": {
+    "n_frequency": 12288,
+    "scaling": 150.0,
+    "init_weights": true,
+    "random_loc_seed": 0,
+    "target_modules": [
+      "query",
+      "value"
+    ]
+  },
+  "save_adapter_path": "final_adapter.pt",
+  "npu_disable_amp": true,
+  "resolved_runtime": {
+    "train_batch_size": 8,
+    "grad_accum_steps": 1,
+    "warmup_steps": 100,
+    "epochs": 10.0,
+    "learning_rate": 0.001,
+    "num_beams": 5,
+    "no_repeat_ngram_size": 2,
+    "max_new_tokens": 48
+  }
+}

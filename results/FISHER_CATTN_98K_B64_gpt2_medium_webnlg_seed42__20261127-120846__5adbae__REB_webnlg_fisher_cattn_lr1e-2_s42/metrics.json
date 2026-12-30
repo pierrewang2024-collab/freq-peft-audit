@@ -1,0 +1,17 @@
+{
+  "BLEU": 22.606046046936033,
+  "NIST": 1.0758368263091471,
+  "METEOR": 38.88995684608434,
+  "ROUGE_L": 48.84392653312464,
+  "CIDEr": 1.122111106760396,
+  "TER": 68.25186560641434,
+  "peak_mem_gb": 1.506,
+  "train_phase_min": 0.0,
+  "eval_phase_min": 4.125,
+  "throughput_train_samples_per_sec": null,
+  "adapter_size_mb": null,
+  "trainable_params": 98304,
+  "time_min": 5.71,
+  "method_apply_phase_min": 0.051,
+  "accelerator_hours": 0.0951
+}

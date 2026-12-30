@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.hf_cache/
+.nltk_data/
+local_models/
+.venv*/
+venv*/
+results/**/*.pt
+results/**/*.ckpt
+results/**/*.bin
+results/**/*.safetensors
+results/_rebuttal_logs/
+results/_wave_logs/
+results/master_table.csv
+*.log

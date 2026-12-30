@@ -1,0 +1,7 @@
+_inherit: gpt2_medium_webnlg_fisher_topk_96k_b64.yaml
+run_id_template: "FISHER_CATTN_98K_B64_gpt2_medium_webnlg_seed{seed}"
+# Strict same-layer, same-parameter control: like LoRA r=1, only the 24 c_attn matrices are adapted;
+# 24 target matrices × 4,096 frequencies = 98,304 parameters.
+method_hyperparams:
+  n_frequency: 4096
+  target_modules: [c_attn]

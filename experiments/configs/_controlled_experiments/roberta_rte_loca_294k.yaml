@@ -1,0 +1,7 @@
+# Budget-matched classification, high-budget tier: LoCA n=4,096 (query/value).
+# (1,024 coefficients + 2,048 coordinates) × 24 = 294,912, exactly matching LoRA r=8.
+# lr grid {5e-4, 1e-3, 5e-3}.
+_inherit: ../roberta_base_rte_loca.yaml
+run_id_template: "roberta_rte_loca_294k_seed{seed}"
+method_hyperparams:
+  n_frequency: 4096

@@ -1,0 +1,28 @@
+# ----- NLU: RoBERTa-base + Vanilla FourierFT, RTE -----
+# RTE is small (2.5k), so no max_steps limit is set and the full number of epochs is run (about 3125 steps at batch size 8).
+_inherit: _base.yaml
+run_id_template: "roberta_base_rte_vanilla_fourierft_seed{seed}"
+model:
+  name: local_models/roberta-base
+  family: roberta
+task:
+  name: rte
+  kind: nlu
+  dataset: glue/rte
+  max_length: 128
+  num_labels: 2
+method: vanilla_fourierft
+training:
+  lr: 0.01
+  epochs: 10
+  target_modules:
+    - query
+    - value
+method_hyperparams:
+  n_frequency: 1000
+  scaling: 150.0
+  init_weights: true
+  random_loc_seed: 0
+  target_modules:
+    - query
+    - value

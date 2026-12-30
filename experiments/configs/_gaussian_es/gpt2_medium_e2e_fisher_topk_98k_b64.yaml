@@ -1,0 +1,7 @@
+# ----- E2E-98K: Fisher-FourierFT (added for the cross-NLG matrix) -----
+# Strictly isomorphic to the WebNLG Fisher setting: 96 matrices × 1,024 frequencies = 98,304 parameters,
+# four target-module types, scaling=300, lr=0.01 (fixed by the Fisher protocol, no grid).
+_inherit: gpt2_medium_e2e_fisher_96k_b64.yaml
+run_id_template: "E2E_FISH98K_B64_gpt2_medium_seed{seed}"
+method_hyperparams:
+  n_frequency: 1024

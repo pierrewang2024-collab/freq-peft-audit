@@ -1,0 +1,17 @@
+# ----- Llama-3-8B x WebNLG: LoCA (DCT with learnable locations), 426K budget -----
+# n_freq=634 × 3 × 224 = 426,048 (142,016 coefficients + 284,032 coordinates), matching LoRA
+# (425,984) within 0.015%. learn_location_iter=250 (about 45% of the optimization steps, aligned with
+# the 1000/2200 ratio of GPT-2). lr grid {5e-4,1e-3,5e-3,1e-2} (4 points).
+_inherit: llama3_8b_webnlg_lora_r1_qv_b64.yaml
+run_id_template: "LLAMA3_LOCA426K_webnlg_seed{seed}"
+method: loca
+method_hyperparams:
+  n_frequency: 634
+  scale: 1.0
+  learn_location_iter: 250
+  loca_dropout: 0.0
+  random_loc_seed: 0
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+training:
+  lr: 0.001
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]

@@ -1,0 +1,8 @@
+# Budget-matched classification, high-budget tier: Vanilla FourierFT n=12,288 (query/value, 24 matrices).
+# 12,288 × 24 = 294,912, exactly matching the existing LoRA r=8 (294,912); + head = 887,042.
+# The LoRA r=8 / DoRA r=8 numbers are taken from the main table and need no rerun; only the frequency-domain side is added in this tier.
+# lr grid {3e-3, 1e-2, 3e-2}.
+_inherit: ../roberta_base_rte_vanilla_fourierft.yaml
+run_id_template: "roberta_rte_vanilla_294k_seed{seed}"
+method_hyperparams:
+  n_frequency: 12288

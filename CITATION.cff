@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code or the run archives, please cite the paper below."
+title: "When Does Frequency-Domain Fine-Tuning Actually Work? A Parameter- and Protocol-Fair Audit"
+authors:
+  - family-names: Wang
+    given-names: Ruiheng
+  - family-names: Hou
+    given-names: Yubo
+  - family-names: Wan
+    given-names: Tao
+  - family-names: Qin
+    given-names: Zengchang
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/pierrewang2024-collab/freq-peft-audit"

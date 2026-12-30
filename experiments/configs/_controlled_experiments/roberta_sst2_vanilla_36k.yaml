@@ -1,0 +1,6 @@
+# Budget-matched classification, low-budget tier: Vanilla FourierFT n=1536. 36,864, matching LoRA r=1.
+# lr grid {3e-3, 1e-2, 3e-2}. SST-2 inherits the 1000-step limit.
+_inherit: ../roberta_base_sst2_vanilla_fourierft.yaml
+run_id_template: "roberta_sst2_vanilla_36k_seed{seed}"
+method_hyperparams:
+  n_frequency: 1536

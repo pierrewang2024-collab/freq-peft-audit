@@ -1,0 +1,40 @@
+# ----- NLU: RoBERTa-base + LoCA, SST-2 -----
+# Strictly the same protocol as the existing NLU matrix (vanilla_fourierft/lora/dora/full_ft/heufouft×3),
+# so the results can be merged into one comparison table.
+# target_modules=[query, value] as in all existing NLU configs (RoBERTa uses standard nn.Linear,
+# with no GPT-2-style Conv1D transpose issue); max_length=128; SST-2 max_steps=1000.
+#
+# Parameter accounting: 24 target matrices (12 layers × query/value). LoCA trains 3 × n_frequency × 24 parameters.
+# With n_frequency=1000 (the official default, also the value used by the vanilla_fourierft NLU config):
+# 3 × 1000 × 24 = 72,000 (+ classification head 592,130)
+# against 24,000 (+ head) for vanilla_fourierft: the number of spectral coefficients is the same 24,000,
+# and the extra 48,000 is the cost of the learnable locations; this difference is itself an accounting issue that the paper discusses.
+_inherit: _base.yaml
+run_id_template: "roberta_base_sst2_loca_seed{seed}"
+model:
+  name: local_models/roberta-base
+  family: roberta
+task:
+  name: sst2
+  kind: nlu
+  dataset: glue/sst2
+  max_length: 128
+  num_labels: 2
+method: loca
+training:
+  lr: 0.001
+  epochs: 10
+  target_modules:
+    - query
+    - value
+  max_steps: 1000
+method_hyperparams:
+  n_frequency: 1000
+  scale: 1.0
+  learn_location_iter: 500  # SST-2 is capped at 1000 steps; location learning covers the first 50%
+  loca_dropout: 0.0
+  random_loc_seed: 0
+  task_type: seq_cls
+  target_modules:
+    - query
+    - value

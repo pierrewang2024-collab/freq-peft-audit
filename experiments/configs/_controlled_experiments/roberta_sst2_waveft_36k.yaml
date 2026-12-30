@@ -1,0 +1,6 @@
+# Budget-matched classification, low-budget tier: WaveFT n=1536. 36,864, matching LoRA r=1.
+# lr grid {1e-3, 5e-3, 1e-2}. Requires WAVEFT_PYTHON. SST-2 inherits the 1000-step limit.
+_inherit: ../roberta_base_sst2_waveft.yaml
+run_id_template: "roberta_sst2_waveft_36k_seed{seed}"
+method_hyperparams:
+  n_frequency: 1536

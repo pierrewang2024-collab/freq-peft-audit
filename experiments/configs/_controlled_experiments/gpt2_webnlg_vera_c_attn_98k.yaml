@@ -1,0 +1,20 @@
+# Additional low-rank baseline: VeRA adapts the 24 c_attn matrices with trainable vectors 24×(3072+1024) = 98,304,
+# the same modules and trainable budget as LoRA r=1 / WaveFT-c_attn (adds a third low-rank baseline at the same tiny budget).
+# Note: the shared frozen projections A/B of VeRA are not trainable parameters, but they count toward storage and compute and must be reported as such.
+# Inherits the vanilla_24k_b64 chain to obtain the main-table protocol (batch64 / warmup25 / 10 epochs / FP32; greedy is passed on the command line).
+# lr grid {1e-3, 5e-3, 1e-2}: VeRA trains only the scaling vectors, so the gradient is concentrated and the prior favors a larger
+# learning rate than LoRA; if all three points diverge or the best lies on the edge, points are added by the same edge-extension rule as for the other methods.
+_inherit: ../_gaussian_es/gpt2_medium_webnlg_vanilla_24k_b64.yaml
+run_id_template: "VERA_CATTN_98K_B64_gpt2_medium_webnlg_seed{seed}"
+method: vera
+training:
+  epochs: 10
+  target_modules: [c_attn]
+method_hyperparams:
+  r: 1024
+  vera_dropout: 0.0
+  d_initial: 0.1
+  save_projection: true
+  bias: none
+  task_type: causal_lm
+  target_modules: [c_attn]

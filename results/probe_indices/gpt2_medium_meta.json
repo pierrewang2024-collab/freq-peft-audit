@@ -1,0 +1,16 @@
+{
+  "layer": "transformer.h.12.attn.c_attn",
+  "tag": "gpt2_medium",
+  "heatmap_shape": [
+    3072,
+    1024
+  ],
+  "n_batches": 8,
+  "probe_bs": 8,
+  "samples": 64,
+  "k_selected": 1000,
+  "topk_overlap_with_saved_indices": 1.0,
+  "indices_run_dir": "/path/to/freq-peft-audit/results/FISHER96K_B64_gpt2_medium_webnlg_seed42__20260824-150512__10eecb__evalfix_main_fish96k_s42",
+  "energy_total": 7395755.0,
+  "energy_dc": 0.5107859373092651
+}

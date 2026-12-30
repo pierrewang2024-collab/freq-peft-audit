@@ -1,0 +1,4 @@
+_inherit: gpt2_medium_webnlg_fisher_topk_24k_b64.yaml
+run_id_template: "FISHER96K_B64_gpt2_medium_webnlg_seed{seed}"
+method_hyperparams:
+  n_frequency: 1000

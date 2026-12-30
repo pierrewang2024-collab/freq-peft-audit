@@ -1,0 +1,9 @@
+# ----- WebNLG-98K: Vanilla FourierFT (added to complete the matrix) -----
+# Strictly isomorphic to the E2E Vanilla setting: n_freq=1024×96 matrices = 98,304 parameters, exactly matching
+# LoRA r=1 (98,304). Previously WebNLG only had the 96K version (n_freq=1000×96=96,000, not a strict
+# match); this configuration adds the vanilla (FourierFT reproduction) method to the WebNLG 98K matrix.
+# lr and the other protocol settings are inherited and identical to the E2E vanilla98k setting (fixed protocol value, no grid).
+_inherit: gpt2_medium_webnlg_vanilla_96k_b64.yaml
+run_id_template: "WEBNLG_VAN98K_B64_gpt2_medium_webnlg_seed{seed}"
+method_hyperparams:
+  n_frequency: 1024

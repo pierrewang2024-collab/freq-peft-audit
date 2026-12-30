@@ -1,0 +1,28 @@
+# ----- NLU: RoBERTa-base + LoRA (high-capacity control) -----
+_inherit: _base.yaml
+run_id_template: "roberta_base_sst2_lora_seed{seed}"
+model:
+  name: local_models/roberta-base
+  family: roberta
+task:
+  name: sst2
+  kind: nlu
+  dataset: glue/sst2
+  max_length: 128
+  num_labels: 2
+method: lora
+training:
+  lr: 0.0002
+  epochs: 10
+  target_modules:
+    - query
+    - value
+  max_steps: 1000
+method_hyperparams:
+  r: 8
+  lora_alpha: 16
+  lora_dropout: 0.0
+  bias: none
+  target_modules:
+    - query
+    - value

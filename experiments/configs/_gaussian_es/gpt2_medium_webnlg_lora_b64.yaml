@@ -1,0 +1,12 @@
+_inherit: ../_unified_v3/gpt2_medium_webnlg_lora_unified_v3.yaml
+run_id_template: "LORA_B64_gpt2_medium_webnlg_seed{seed}"
+# LoRA reference under the batch-64 protocol: warmup is scaled with the dataset size, 100*8/64≈13.
+batch_size: 64
+grad_accum_steps: 1
+dataloader_num_workers: 4
+gradient_checkpointing: false
+npu_disable_amp: true
+bf16: false
+fp16: false
+training:
+  warmup_steps: 13

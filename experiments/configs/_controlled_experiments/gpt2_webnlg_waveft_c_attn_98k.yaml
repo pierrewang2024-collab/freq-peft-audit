@@ -1,0 +1,14 @@
+# Matched-coverage control: WaveFT adapts only the 24 c_attn matrices, the same modules and budget as LoRA r=1.
+# 4,096 coefficients × 24 matrices = 98,304, exactly aligned with LoRA r=1 (c_attn).
+# Addresses the mismatch in target-module coverage: in this configuration WaveFT/LoRA/Vanilla/VeRA
+# share the same target matrices and the same trainable budget and differ only in the parameterization.
+# lr is passed by run_rebuttal.sh with --lr (grid {1e-3, 5e-3, 1e-2}, the same as the original WaveFT grid).
+# Running it requires WAVEFT_PYTHON (an isolated venv with peft 0.18.1).
+_inherit: ../_gaussian_es/gpt2_medium_webnlg_waveft_match98k_b64.yaml
+run_id_template: "WAVEFT_CATTN_98K_B64_gpt2_medium_webnlg_seed{seed}"
+method_hyperparams:
+  n_frequency: 4096
+  fan_in_fan_out: true
+  target_modules: [c_attn]
+training:
+  target_modules: [c_attn]

@@ -1,0 +1,11 @@
+# ----- E2E-98K: LoRA r=1 (added as a strong baseline) -----
+# Strictly isomorphic to the WebNLG LoRA r=1 setting: only the c_attn matrices of 24 layers × r=1 × (1024+3072)
+# = 98,304 parameters; alpha=2 keeps alpha/r=2. lr grid {1e-4,2e-4,5e-4} (the same tuning budget
+# as on WebNLG); the task section overrides for E2E.
+_inherit: gpt2_medium_webnlg_lora_r1_match98k_b64_10e.yaml
+run_id_template: "E2E_LORA_R1_98K_B64_gpt2_medium_seed{seed}"
+task:
+  name: e2e
+  kind: nlg
+  dataset: e2e
+  max_length: 192

@@ -1,0 +1,11 @@
+# Matched-coverage control: Vanilla FourierFT adapts only the 24 c_attn matrices (random frequencies).
+# 4,096 × 24 = 98,304, the same modules and trainable budget as LoRA r=1 / WaveFT-c_attn / VeRA-c_attn.
+# Role: the "random frequency-domain" reference of the c_attn control group, so that the frequency family is not represented by the wavelet basis alone.
+# lr grid {3e-3, 1e-2, 3e-2}, the same as the original Vanilla WebNLG grid.
+_inherit: ../_gaussian_es/gpt2_medium_webnlg_vanilla_98k_b64.yaml
+run_id_template: "VAN_CATTN_98K_B64_gpt2_medium_webnlg_seed{seed}"
+method_hyperparams:
+  n_frequency: 4096
+  target_modules: [c_attn]
+training:
+  target_modules: [c_attn]

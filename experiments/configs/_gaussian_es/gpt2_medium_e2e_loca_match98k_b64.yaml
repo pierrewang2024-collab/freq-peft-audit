@@ -1,0 +1,12 @@
+# ----- E2E-98K: LoCA, trainable-matched (added as the DCT-family representative) -----
+# Strictly isomorphic to the WebNLG LoCA setting: n_freq=341 × 3 × 96 = 98,208 (3×341×96),
+# scale=1.0, learn_location_iter=1000, four target-module types.
+# lr grid {5e-4,1e-3,5e-3,1e-2} (4 points; the WebNLG grid showed that 5e-3 was not saturated and 1e-2 was best,
+# so E2E gets all 4 points directly to rule out under-tuning of LoCA).
+_inherit: gpt2_medium_webnlg_loca_match98k_b64.yaml
+run_id_template: "E2E_LOCA_98K_B64_gpt2_medium_seed{seed}"
+task:
+  name: e2e
+  kind: nlg
+  dataset: e2e
+  max_length: 192

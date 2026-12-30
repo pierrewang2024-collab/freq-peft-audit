@@ -1,0 +1,8 @@
+# Budget-matched classification, low-budget tier (run only with RUN_LOCA=1): LoCA n=512 (query/value).
+# Accounting as in the main table: coefficients 512×24=12,288 + coordinates 2×512×24=24,576, total 36,864,
+# exactly matching LoRA r=1 (coordinates count as "parameters updated by the optimizer").
+# lr grid {5e-4, 1e-3, 5e-3} (same family as the LoCA classification grid of the paper).
+_inherit: ../roberta_base_rte_loca.yaml
+run_id_template: "roberta_rte_loca_36k_seed{seed}"
+method_hyperparams:
+  n_frequency: 512

@@ -1,0 +1,4 @@
+_inherit: gpt2_medium_webnlg_lora_r1_match98k_b64_10e.yaml
+run_id_template: "LORA_R1_98K_LR5E4_B64_10E_gpt2_medium_webnlg_seed{seed}"
+training:
+  lr: 0.0005

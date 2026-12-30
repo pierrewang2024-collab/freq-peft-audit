@@ -1,0 +1,11 @@
+# Matched-coverage control on E2E.
+# WaveFT adapts only the 24 c_attn matrices: 4,096 × 24 = 98,304, aligned with LoRA r=1 (c_attn).
+# Decoding follows the main E2E protocol (b5/nr2, passed on the command line by run_rebuttal.sh).
+_inherit: ../_gaussian_es/gpt2_medium_e2e_waveft_match98k_b64.yaml
+run_id_template: "E2E_WAVEFT_CATTN_98K_B64_gpt2_medium_seed{seed}"
+method_hyperparams:
+  n_frequency: 4096
+  fan_in_fan_out: true
+  target_modules: [c_attn]
+training:
+  target_modules: [c_attn]

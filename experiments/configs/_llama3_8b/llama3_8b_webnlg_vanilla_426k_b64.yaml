@@ -1,0 +1,11 @@
+# ----- Llama-3-8B x WebNLG: Vanilla FourierFT (random selection), 426K budget -----
+# Factorial control: same budget and basis as Fisher (DFT/random selection); separates the "transform basis" from the "selection rule".
+_inherit: llama3_8b_webnlg_fisher_topk_426k_b64.yaml
+run_id_template: "LLAMA3_VANILLA426K_webnlg_seed{seed}"
+method: vanilla_fourierft
+method_hyperparams:
+  n_frequency: 1901
+  scaling: 300.0
+  init_weights: true
+  random_loc_seed: 0
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]

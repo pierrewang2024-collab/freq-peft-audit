@@ -1,0 +1,33 @@
+# ----- NLU: RoBERTa-base + HeuFouFT-PSO (search-free Fisher-based simplified version), SST-2 -----
+_inherit: _base.yaml
+run_id_template: "roberta_base_sst2_heufouft_pso_seed{seed}"
+model:
+  name: local_models/roberta-base
+  family: roberta
+task:
+  name: sst2
+  kind: nlu
+  dataset: glue/sst2
+  max_length: 128
+  num_labels: 2
+method: heufouft_pso
+training:
+  lr: 0.01
+  epochs: 10
+  target_modules:
+    - query
+    - value
+  max_steps: 1000
+method_hyperparams:
+  n_frequency: 1000
+  scaling: 150.0
+  init_weights: true
+  target_modules:
+    - query
+    - value
+  search_kind: pso
+  n_iter: 30
+  pop_size: 12
+  max_steps_fitness: 150
+  use_fisher_prior: true
+  fisher_n_batches: 8

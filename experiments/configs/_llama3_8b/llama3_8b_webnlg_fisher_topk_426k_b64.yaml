@@ -1,0 +1,32 @@
+# ----- Llama-3-8B x WebNLG: Fisher-FourierFT, 426K budget -----
+# n_freq=1901 × 224 matrices (7 projection types × 32 layers) = 425,824, within 0.038% of LoRA r1 q+v (425,984).
+# within 0.038% of LoRA r1 q+v (425,984).
+# Two OOM fixes:
+# 1) fisher_probe_batch_size=2 + fisher_n_batches=32 -> 64 probe samples in total,
+# exactly aligned with the GPT-2 protocol (8×8=64); with mean reduction the per-batch average equals the per-sample
+# average, so this is mathematically lossless.
+# 2) fisher_grad_chunk_size=8 -> chunked backward: a single loss.backward() would allocate 32GB of FP32 gradients for all 8B
+# parameters (weights 32GB + gradients 32GB > 61GB, independent of batch size, so OOM is unavoidable).
+# With chunking, each backward allocates only for the current group of 8 matrices (~1.2GB of gradients), and peak memory is
+# ~36GB. This is exactly equivalent to a full-parameter backward (the gradients of different parameters are independent);
+# the number of forward passes becomes 28 groups × 32 batches = 896 (about 5-10 minutes more). The probe loader
+# is already shuffle=False, which satisfies the sequential requirement of chunked mode.
+# lr grid {1e-3,5e-3,1e-2} (no prior for 8B; covers up to the GPT-2 protocol value).
+_inherit: llama3_8b_webnlg_lora_r1_qv_b64.yaml
+run_id_template: "LLAMA3_FISHER426K_webnlg_seed{seed}"
+method: heufouft_ga_sa
+method_hyperparams:
+  n_frequency: 1901
+  scaling: 300.0
+  init_weights: true
+  random_loc_seed: 0
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  search_kind: ga_sa
+  use_fisher_prior: true
+  fisher_n_batches: 32
+  fisher_probe_batch_size: 2
+  fisher_grad_chunk_size: 8
+  use_real_search: false
+training:
+  lr: 0.01
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]

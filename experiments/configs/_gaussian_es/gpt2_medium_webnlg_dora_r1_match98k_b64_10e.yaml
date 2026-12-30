@@ -1,0 +1,16 @@
+# ----- WebNLG-98K: DoRA r=1 (added as a strong baseline) -----
+# Strictly isomorphic to LoRA r=1: only the c_attn matrices of 24 layers × r=1 × (1024+3072) = 98,304
+# + decomposition vector m 3072×24 = 73,728 (m lives on the output dimension of Conv1D) -> 172,032
+# parameters in total (+75.0% is intrinsic DoRA overhead and is reported as such in the paper; consistent with the DoRA
+# accounting of the Llama-426K setting).
+# lr grid {1e-4,2e-4,5e-4}, identical to the LoRA-98K grid (directly comparable).
+_inherit: gpt2_medium_webnlg_lora_r1_match98k_b64_10e.yaml
+run_id_template: "WEBNLG_DORA_R1_98K_B64_10E_gpt2_medium_seed{seed}"
+method: dora
+method_hyperparams:
+  r: 1
+  lora_alpha: 2
+  lora_dropout: 0.1
+  bias: none
+  target_modules: [c_attn]
+  task_type: causal_lm

@@ -1,0 +1,16 @@
+# ----- Llama-3-8B x WebNLG: WaveFT (DWT family, official PEFT 0.18.1), 426K budget -----
+# n_freq=1901 × 224 = 425,824, the same budget as LoRA/Fisher. fan_in_fan_out=false
+# (Llama uses nn.Linear throughout). Running it requires WAVEFT_PYTHON. lr grid {1e-3,5e-3,1e-2}.
+_inherit: llama3_8b_webnlg_lora_r1_qv_b64.yaml
+run_id_template: "LLAMA3_WAVEFT426K_webnlg_seed{seed}"
+method: waveft
+method_hyperparams:
+  n_frequency: 1901
+  scaling: 25.0
+  wavelet_family: db1
+  random_loc_seed: 0
+  fan_in_fan_out: false
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+training:
+  lr: 0.01
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]

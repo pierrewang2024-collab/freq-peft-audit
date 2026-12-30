@@ -1,0 +1,10 @@
+# Budget-matched classification, low-budget tier: LoRA r=1 (query/value, 24 matrices).
+# 24 × 1 × (768+768) = 36,864 adapter parameters, exactly matching the DFT/WaveFT adapters (n=1536) of the 36K tier;
+# adding the 592,130-parameter head gives 628,994 in total (the head is accounted for separately and must not be mixed into the "budget-matched" statement).
+# alpha=2 keeps the alpha/r=2 scaling convention of r8/alpha16.
+# lr grid {2e-4, 5e-4, 1e-3}: anchored at the original protocol value 2e-4; with r=1 the gradient is more concentrated, so two higher points are probed.
+_inherit: ../roberta_base_rte_lora.yaml
+run_id_template: "roberta_rte_lora_r1_36k_seed{seed}"
+method_hyperparams:
+  r: 1
+  lora_alpha: 2

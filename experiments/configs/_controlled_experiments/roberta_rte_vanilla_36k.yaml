@@ -1,0 +1,7 @@
+# Budget-matched classification, low-budget tier: Vanilla FourierFT n=1536 (query/value, 24 matrices).
+# 1,536 × 24 = 36,864, exactly matching LoRA r=1; + head 592,130 = 628,994.
+# lr grid {3e-3, 1e-2, 3e-2}: anchored at the original Vanilla classification protocol value 1e-2.
+_inherit: ../roberta_base_rte_vanilla_fourierft.yaml
+run_id_template: "roberta_rte_vanilla_36k_seed{seed}"
+method_hyperparams:
+  n_frequency: 1536

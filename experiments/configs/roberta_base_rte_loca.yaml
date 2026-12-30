@@ -1,0 +1,34 @@
+# ----- NLU: RoBERTa-base + LoCA, RTE -----
+# RTE is small (2.5k), so no max_steps limit is set and the full 10 epochs are run (about 3125 steps).
+# Point of interest: earlier results showed training instability/collapse of the three HeuFouFT variants on RTE
+# (GA-SA variance ±9.11%, some seeds below chance), and the learnable-location mechanism of LoCA
+# is another technical route for "letting the frequency locations adapt". Whether it is
+# equally unstable in the same low-data setting is key evidence for the hypothesis that frequency selection is inherently fragile on low-resource tasks.
+_inherit: _base.yaml
+run_id_template: "roberta_base_rte_loca_seed{seed}"
+model:
+  name: local_models/roberta-base
+  family: roberta
+task:
+  name: rte
+  kind: nlu
+  dataset: glue/rte
+  max_length: 128
+  num_labels: 2
+method: loca
+training:
+  lr: 0.001
+  epochs: 10
+  target_modules:
+    - query
+    - value
+method_hyperparams:
+  n_frequency: 1000
+  scale: 1.0
+  learn_location_iter: 1000  # RTE takes about 3125 steps; location learning covers the first 32%
+  loca_dropout: 0.0
+  random_loc_seed: 0
+  task_type: seq_cls
+  target_modules:
+    - query
+    - value

@@ -1,0 +1,11 @@
+# ----- E2E-98K: WaveFT (added as the DWT-family representative) -----
+# Strictly isomorphic to the WebNLG WaveFT setting: n_freq=1024×96=98,304, scaling=25, db1,
+# fan_in_fan_out=true, four target-module types. lr grid {1e-3,5e-3,1e-2}, the same as on WebNLG.
+# Running it requires WAVEFT_PYTHON (an isolated venv with peft 0.18.1, the official implementation).
+_inherit: gpt2_medium_webnlg_waveft_match98k_b64.yaml
+run_id_template: "E2E_WAVEFT_98K_B64_gpt2_medium_seed{seed}"
+task:
+  name: e2e
+  kind: nlg
+  dataset: e2e
+  max_length: 192

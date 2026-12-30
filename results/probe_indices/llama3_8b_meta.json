@@ -1,0 +1,16 @@
+{
+  "layer": "model.layers.16.self_attn.q_proj",
+  "tag": "llama3_8b",
+  "heatmap_shape": [
+    4096,
+    4096
+  ],
+  "n_batches": 32,
+  "probe_bs": 2,
+  "samples": 64,
+  "k_selected": 1901,
+  "topk_overlap_with_saved_indices": 0.9995,
+  "indices_run_dir": "/path/to/freq-peft-audit/results/LLAMA3_FISHER426K_webnlg_seed42__20260901-221833__47c0c4__llama3_lrgrid_0901_fisher_lr1e-3_s42",
+  "energy_total": 69461808.0,
+  "energy_dc": 3.1054575443267822
+}

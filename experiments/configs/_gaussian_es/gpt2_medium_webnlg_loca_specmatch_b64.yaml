@@ -1,0 +1,34 @@
+# ----- LoCA on WebNLG, spectrum-matched budget -----
+# The representative of the DCT family with learnable locations.
+#
+# Budget (a) spectrum-matched: n_frequency=1024, identical to Fisher-FourierFT-98K,
+# i.e. "1024 spectral coefficients per target matrix". But LoCA also has 2×n_frequency trainable location parameters,
+# so the actual trainable count = 96 × 1024 × 3 = 294,912, three times that of LoRA r=1 / FourierFT-98K.
+# This budget corresponds to the lenient accounting common in frequency-domain papers (counting coefficients but not coordinates); it is kept so that
+# the paper can show side by side that different accounting rules lead to different conclusions.
+# For the strictly fair budget see gpt2_medium_webnlg_loca_match98k_b64.yaml.
+#
+# Protocol alignment: inherits the vanilla_24k_b64 chain, giving batch_size=64 / grad_accum=1 /
+# warmup_steps=25 / epochs=10 / FP32(npu_disable_amp) / greedy decoding，
+# target_modules identical to Fisher/Vanilla/RandomUniform (96 matrices).
+_inherit: gpt2_medium_webnlg_vanilla_24k_b64.yaml
+run_id_template: "LOCA_SPECMATCH_B64_gpt2_medium_webnlg_seed{seed}"
+method: loca
+method_hyperparams:
+  n_frequency: 1024
+  # The official LoCA scale default is 1.0, a completely different order of magnitude from FourierFT's scaling (150-300):
+  # the official iDCT uses an orthonormal basis, so the output magnitude is already scaled down by about 1/sqrt(MN), and the locations are learnable,
+  # so no large scaling compensation as in FourierFT is needed. The official default is kept and lr is found by a grid search.
+  scale: 1.0
+  # Official default 1000: the locations are learned alternately for the first 1000 steps (30-step period), then frozen and only the coefficients are trained.
+  # Under the WebNLG protocol, 10 epochs ≈ 2200 steps, so location learning covers about the first 45% of training.
+  learn_location_iter: 1000
+  loca_dropout: 0.0
+  random_loc_seed: 0
+  target_modules: [c_attn, attn.c_proj, mlp.c_fc, mlp.c_proj]
+training:
+  # LoCA's lr cannot reuse FourierFT's 0.01: its location parameters live on a normalized [0,1] scale
+  # and their gradients are clamped to [-1,1]; too large an lr makes the locations jump wildly on the grid.
+  # A middle value of 0.001 is used for the first round; before the formal comparison, a grid search over {5e-4, 1e-3, 5e-3} is run
+  # (the same 3-point tuning budget as the other methods; this must be stated in the paper).
+  lr: 0.001

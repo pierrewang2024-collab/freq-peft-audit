@@ -1,0 +1,30 @@
+# ----- WaveFT on WebNLG, 98K strict parameter matching (added for the strict comparison) -----
+# The representative of the wavelet (DWT) family, which together with FourierFT (DFT) forms
+# the cleanest comparison of "sparse-coefficient parameterizations that differ only in the orthogonal basis".
+#
+# Parameter accounting: the coefficient locations of WaveFT are not trainable (as in FourierFT, they are fixed by random_loc_seed),
+# so the trainable count = n_frequency × n_matrices, exactly as for FourierFT:
+# 1024 × 96 = 98,304, the same budget as LoRA r=1 / Fisher-98K / Vanilla-98K.
+# This makes WaveFT the frequency-domain method that is easiest to compare fairly in the matrix (no coordinate-parameter accounting issue as with LoCA).
+#
+# Protocol alignment: inherits the vanilla_24k_b64 chain (batch64/warmup25/10 epochs/FP32/greedy),
+# target_modules identical to all frequency-domain methods (96 matrices).
+_inherit: gpt2_medium_webnlg_vanilla_24k_b64.yaml
+run_id_template: "WAVEFT_98K_B64_gpt2_medium_webnlg_seed{seed}"
+method: waveft
+method_hyperparams:
+  n_frequency: 1024
+  # Official PEFT default 25 (much smaller than FourierFT's 150-300). The original WaveFT paper tuned hyperparameters only on SDXL
+  # text-to-image generation and gives no recommended values for language tasks, so both scaling and lr must be searched here;
+  # before the formal comparison, a grid search with the same budget as the other methods is run and the range is stated in the paper.
+  scaling: 25.0
+  wavelet_family: db1  # Haar wavelet, the official default
+  random_loc_seed: 0
+  # GPT-2's c_attn/c_proj/c_fc are transformers Conv1D (weights stored as [in,out]),
+  # so peft must be told to use the fan_in_fan_out path; otherwise ΔW is transposed incorrectly.
+  fan_in_fan_out: true
+  target_modules: [c_attn, attn.c_proj, mlp.c_fc, mlp.c_proj]
+training:
+  # The first round uses 0.01, as for the FourierFT family (the closest prior: the same "sparse coefficients + large scaling" parameterization);
+  # before the formal comparison, a grid search over {1e-3, 5e-3, 1e-2} is run.
+  lr: 0.01

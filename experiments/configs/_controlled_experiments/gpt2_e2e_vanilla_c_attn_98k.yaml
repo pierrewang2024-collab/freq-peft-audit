@@ -1,0 +1,9 @@
+# Matched-coverage control on E2E: Vanilla FourierFT adapts only the 24 c_attn matrices.
+# 4,096 × 24 = 98,304. lr fixed at the protocol value 1e-2 (as for Vanilla in the main E2E table, no grid).
+_inherit: ../_gaussian_es/gpt2_medium_e2e_vanilla_98k_b64.yaml
+run_id_template: "E2E_VAN_CATTN_98K_B64_gpt2_medium_seed{seed}"
+method_hyperparams:
+  n_frequency: 4096
+  target_modules: [c_attn]
+training:
+  target_modules: [c_attn]

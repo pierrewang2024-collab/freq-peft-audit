@@ -1,0 +1,6 @@
+# ----- E2E-98K: Vanilla FourierFT (added as a factorial control) -----
+# Separates the "transform basis" from the "selection rule": the same DFT/random-selection baseline as Fisher-98K, n_freq=1024×96=98,304.
+_inherit: gpt2_medium_e2e_vanilla_96k_b64.yaml
+run_id_template: "E2E_VAN98K_B64_gpt2_medium_seed{seed}"
+method_hyperparams:
+  n_frequency: 1024

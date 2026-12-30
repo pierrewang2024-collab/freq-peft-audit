@@ -1,0 +1,13 @@
+{
+  "accuracy": 0.9220183486238532,
+  "f1": 0.9219259391902923,
+  "peak_mem_gb": 0.789,
+  "train_phase_min": 1.716,
+  "eval_phase_min": 0.035,
+  "throughput_train_samples_per_sec": 77.999,
+  "adapter_size_mb": 8.2858,
+  "trainable_params": 887042,
+  "time_min": 2.59,
+  "method_apply_phase_min": 0.034,
+  "accelerator_hours": 0.0432
+}

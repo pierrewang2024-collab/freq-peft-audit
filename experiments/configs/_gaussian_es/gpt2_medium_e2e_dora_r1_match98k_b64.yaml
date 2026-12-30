@@ -1,0 +1,10 @@
+# ----- E2E-98K: DoRA r=1 (added as a strong baseline) -----
+# Strictly isomorphic to the WebNLG DoRA r=1 setting: 172,032 parameters (LoRA 98,304 + decomposition vector m 73,728,
+# +75.0% intrinsic DoRA overhead). lr grid {1e-4,2e-4,5e-4} aligned with LoRA-98K.
+_inherit: gpt2_medium_webnlg_dora_r1_match98k_b64_10e.yaml
+run_id_template: "E2E_DORA_R1_98K_B64_gpt2_medium_seed{seed}"
+task:
+  name: e2e
+  kind: nlg
+  dataset: e2e
+  max_length: 192

@@ -1,0 +1,8 @@
+# Budget-matched classification, low-budget tier: LoRA r=1 (query/value). 36,864 adapter parameters,
+# exactly matching the DFT/WaveFT adapters of the 36K tier; + head = 628,994. SST-2 inherits the 1000-step limit.
+# lr grid {2e-4, 5e-4, 1e-3}.
+_inherit: ../roberta_base_sst2_lora.yaml
+run_id_template: "roberta_sst2_lora_r1_36k_seed{seed}"
+method_hyperparams:
+  r: 1
+  lora_alpha: 2

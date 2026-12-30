@@ -1,0 +1,14 @@
+# ----- LoCA on WebNLG, trainable-matched 98K budget (added for the strict comparison) -----
+# Budget (b) trainable-matched: exactly 98,304 trainable parameters, directly comparable with LoRA r=1
+# （36.287±0.256 BLEU）、Fisher-FourierFT-98K（26.744±0.023）、
+# and Vanilla-FourierFT-98K. This is the configuration used in the main table.
+#
+# Parameter accounting: per target matrix LoCA trains n_frequency (coefficients) + 2×n_frequency (locations)
+# = 3 × n_frequency. With 96 target matrices:
+#           3 × n_frequency × 96 = 98,304  =>  n_frequency = 341.33 -> 341
+# actual = 341 × 3 × 96 = 98,208 (96 parameters, i.e. 0.098%, below 98,304,
+# far less than the 2.4% calibration of existing configurations, so it counts as an exact match).
+_inherit: gpt2_medium_webnlg_loca_specmatch_b64.yaml
+run_id_template: "LOCA_98K_B64_gpt2_medium_webnlg_seed{seed}"
+method_hyperparams:
+  n_frequency: 341

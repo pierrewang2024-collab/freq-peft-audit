@@ -1,0 +1,6 @@
+_inherit: gpt2_medium_webnlg_fisher_topk_96k_b64.yaml
+run_id_template: "FISHER98K_B64_gpt2_medium_webnlg_seed{seed}"
+# Exactly 98,304 parameters, matching LoRA r=1: 96 target matrices × 1,024 frequencies.
+# Keeps the original Fisher design (four target-module types) unchanged and only calibrates the budget by 2.4%.
+method_hyperparams:
+  n_frequency: 1024

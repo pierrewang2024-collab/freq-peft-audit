@@ -1,0 +1,7 @@
+# Budget-matched classification, low-budget tier: WaveFT n=1536 (query/value, 24 matrices).
+# 1,536 × 24 = 36,864, exactly matching LoRA r=1; + head = 628,994.
+# lr grid {1e-3, 5e-3, 1e-2} (the same as the WaveFT classification grid of the paper). Requires WAVEFT_PYTHON.
+_inherit: ../roberta_base_rte_waveft.yaml
+run_id_template: "roberta_rte_waveft_36k_seed{seed}"
+method_hyperparams:
+  n_frequency: 1536

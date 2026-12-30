@@ -1,0 +1,15 @@
+_inherit: gpt2_medium_webnlg_lora_b64.yaml
+run_id_template: "LORA_R1_98K_B64_10E_gpt2_medium_webnlg_seed{seed}"
+# Near-parameter matching: c_attn of 24 layers × r=1 × (1024+3072) = 98,304 parameters.
+# alpha=2 keeps the alpha/r=2 scaling of the current r=8, alpha=16 setting.
+method_hyperparams:
+  r: 1
+  lora_alpha: 2
+  lora_dropout: 0.1
+  bias: none
+  target_modules: [c_attn]
+  task_type: causal_lm
+training:
+  lr: 0.0002
+  epochs: 10
+  warmup_steps: 25

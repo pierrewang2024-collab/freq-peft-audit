@@ -1,0 +1,71 @@
+# ============================================================================
+# Llama-3-8B x WebNLG frequency-domain audit matrix
+# Directory: experiments/configs/_llama3_8b/
+#
+# ---------------------------------------------------------------------------
+# Budget design (isomorphic to the GPT-2-98K matrix; the core of the fairness argument)
+# ---------------------------------------------------------------------------
+# Design principle of the GPT-2-98K matrix: LoRA uses its natural minimal configuration (r=1 on only the 24 c_attn matrices = 98,304),
+# while frequency-domain methods cover all 96 matrices with n_freq tuned to match the parameter count exactly, i.e. a strict same-budget comparison of "few matrices × high capacity vs. all matrices ×
+# low capacity".
+#
+# Corresponding design for Llama-3-8B (426K budget):
+# LoRA r=1 on q_proj+v_proj over all 32 layers (q: 4096+4096=8192; v: 4096+1024=5120,
+# GQA with 8 KV heads) -> (8192+5120)×32 = 425,984 (the natural minimal LoRA configuration; q+v is
+# the standard module pair of the LoRA paper)
+# Frequency-domain methods on all 7 projection types × 32 layers = 224 matrices (corresponding to the four GPT-2 types):
+# Fisher/Vanilla/WaveFT: n_freq=1901 × 224 = 425,824 (160 fewer, 0.038%)
+# LoCA: n_freq=634 × 3 × 224 = 426,048 (64 more, 0.015%)
+#
+# ---------------------------------------------------------------------------
+# Protocol adaptation for the 8B environment (all stated explicitly in the configs)
+# ---------------------------------------------------------------------------
+# Effective batch 64: batch_size=16 × grad_accum=4 (safe for 8B FP32 memory;
+# GPT-2 uses 64×1)
+# gradient_checkpointing=true (required for 8B)
+# warmup_steps=25 (optimization steps, aligned with the GPT-2 value)
+# greedy decoding (num_beams=1), max_new_tokens=48 (aligned)
+# eval_batch_size=8 (conservative for 8B)
+# fisher_n_batches=32: batch 16×32=512 probe samples, aligned with GPT-2's 64×8=512
+# LoCA learn_location_iter=250 (about 45% of the optimization steps, aligned with GPT-2's 1000/2200)
+# 3 lr grid points per method (4 for LoCA) as an equal budget; the best rate is retrained with 3 seeds (as for GPT-2)
+# There is no lr prior for 8B, so Fisher/Vanilla also get the grid {1e-3,5e-3,1e-2} (covering up to
+# the GPT-2 protocol value 0.01), which is fairer to frequency-domain methods than the GPT-2 main table (Fisher fixed at 0.01)
+# and is conservative with respect to our negative conclusions
+# ============================================================================
+
+# ----- LoRA r=1, q_proj+v_proj, all 32 layers = 425,984 parameters (baseline) -----
+_inherit: ../_base.yaml
+run_id_template: "LLAMA3_LORA_R1_426K_webnlg_seed{seed}"
+model:
+  name: local_models/meta-llama__Meta-Llama-3-8B
+  family: llama3
+task:
+  name: webnlg
+  kind: nlg
+  dataset: web_nlg
+  max_length: 192
+method: lora
+npu_disable_amp: true
+bf16: false
+fp16: false
+batch_size: 16
+grad_accum_steps: 4
+dataloader_num_workers: 4
+gradient_checkpointing: true
+num_beams: 1
+eval_batch_size: 8
+training:
+  lr: 0.0001
+  epochs: 10
+  weight_decay: 0.01
+  label_smoothing: 0.1
+  max_grad_norm: 1.0
+  warmup_steps: 25
+  target_modules: [q_proj, v_proj]
+method_hyperparams:
+  r: 1
+  lora_alpha: 2
+  lora_dropout: 0.0
+  bias: none
+  target_modules: [q_proj, v_proj]

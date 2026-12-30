@@ -1,0 +1,13 @@
+{
+  "BLEU": 33.73093171897654,
+  "NIST": 5.209185981955422,
+  "METEOR": 64.42444438466211,
+  "ROUGE_L": 56.42646354052795,
+  "CIDEr": 1.1287073570532418,
+  "peak_mem_gb": 7.459,
+  "trainable_params": 354823168,
+  "time_min": 43.42,
+  "TER": 72.60556127703398,
+  "_ter_n_samples": 50,
+  "_ter_note": "computed from first 50 nlg_samples (retroactive)"
+}
